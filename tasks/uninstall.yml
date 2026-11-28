@@ -41,6 +41,7 @@
               {{ matterbridge_container_network }}
           register: matterbridge_network_deletion_result
           changed_when: matterbridge_container_network in matterbridge_network_deletion_result.stdout
+          failed_when: matterbridge_network_deletion_result.rc != 0 and 'not found' not in matterbridge_network_deletion_result.stderr
 
     - name: Ensure Matterbridge path does not exist
       ansible.builtin.file:

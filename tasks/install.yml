@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 ---
-- name: Ensure Matterbridge paths exist
+- name: Ensure Matterbridge path exists
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
@@ -14,7 +14,6 @@
     group: "{{ matterbridge_gid }}"
   with_items:
     - "{{ matterbridge_base_path }}"
-    - "{{ matterbridge_config_path }}"
 
 - name: Ensure Matterbridge support file installed
   ansible.builtin.template:
@@ -25,14 +24,8 @@
     group: "{{ matterbridge_gid }}"
   with_items:
     - env
+    - matterbridge.toml
   register: matterbridge_support_files_result
-
-- name: Ensure Matterbridge configuration file installed
-  ansible.builtin.template:
-    src: "{{ role_path }}/templates/matterbridge.toml.j2"
-    dest: "{{ matterbridge_toml_path }}"
-    mode: "0644"
-  register: matterbridge_config_file_result
 
 - name: Run if self-building of Matterbridge container image is not enabled
   when: "not matterbridge_container_image_self_build | bool"
@@ -131,7 +124,6 @@
     matterbridge_restart_necessary: >-
       {{
         matterbridge_support_files_result.changed | default(false)
-        or matterbridge_config_file_result.changed | default(false)
         or matterbridge_container_image_pull_result_ansible_module.changed | default(false)
         or matterbridge_container_image_pull_result_command.changed | default(false)
         or matterbridge_container_image_build_result.changed | default(false)

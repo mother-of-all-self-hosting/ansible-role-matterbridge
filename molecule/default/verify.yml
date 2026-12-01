@@ -76,7 +76,7 @@
         # establishes those two things.
         - name: Read the Matterbridge configuration file this role rendered
           ansible.builtin.slurp:
-            src: "/{{ matterbridge_defaults.matterbridge_identifier }}/config/matterbridge.toml"
+            src: "/{{ matterbridge_defaults.matterbridge_identifier }}/matterbridge.toml"
           register: matterbridge_config_file
 
         - name: Assert the rendered configuration describes the gateway this scenario asked for

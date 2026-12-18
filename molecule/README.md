@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -54,6 +54,10 @@ Matterbridge exists to relay messages between chat networks, and a test must not
 The scenario therefore configures a gateway between two `api` accounts. That is a complete, ordinary Matterbridge gateway which happens to reach nothing outside the container. The verification pushes a message into the inbound account and reads it back out of the outbound one, so the router — the part of Matterbridge that does the actual bridging — is exercised for real, entirely offline.
 
 A second message naming a gateway that does not exist is posted alongside the first one. Matterbridge accepts it and drops it, so its absence from the outbound side shows that what arrives there is decided by the gateway configuration rather than by the API handing back whatever it was given.
+
+### `default-stale-container`
+
+Tests that Matterbridge is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
